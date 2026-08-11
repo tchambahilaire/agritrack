@@ -1,0 +1,159 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  FARMER
+  BUYER
+  CONSUMER
+}
+
+enum ProductStatus {
+  AVAILABLE
+  SOLD
+  RESERVED
+  HARVESTING
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  password      String?
+  phone         String?
+  role          Role      @default(CONSUMER)
+  location      String?
+  avatar        String?
+  emailVerified DateTime?
+  farmer        Farmer?
+  orders        Order[]
+  products      Product[]
+  reviews       Review[]
+  notifications Notification[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Farmer {
+  id            String    @id @default(cuid())
+  userId        String    @unique
+  user          User      @relation(fields: [userId], references: [id])
+  farmName      String
+  farmLocation  String
+  farmSize      Float?
+  crops         String[]
+  certification String?
+  description   String
+  products      Product[]
+  reviews       Review[]
+  rating        Float     @default(0)
+  totalSales    Int       @default(0)
+  isVerified    Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Product {
+  id            String    @id @default(cuid())
+  name          String
+  description   String
+  category      String
+  price         Float
+  unit          String
+  quantity      Float
+  images        String[]
+  status        ProductStatus @default(AVAILABLE)
+  harvestDate   DateTime?
+  expiryDate    DateTime?
+  origin        String
+  farmerId      String
+  farmer        Farmer    @relation(fields: [farmerId], references: [id])
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  orderItems    OrderItem[]
+  traceability  Traceability[]
+  reviews       Review[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Order {
+  id              String    @id @default(cuid())
+  orderNumber     String    @unique
+  userId          String
+  user            User      @relation(fields: [userId], references: [id])
+  items           OrderItem[]
+  total           Float
+  status          OrderStatus @default(PENDING)
+  deliveryAddress String
+  deliveryDate    DateTime?
+  paymentMethod   String
+  paymentStatus   String    @default("pending")
+  notes           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model OrderItem {
+  id          String    @id @default(cuid())
+  orderId     String
+  order       Order     @relation(fields: [orderId], references: [id])
+  productId   String
+  product     Product   @relation(fields: [productId], references: [id])
+  quantity    Float
+  price       Float
+  subtotal    Float
+  createdAt   DateTime  @default(now())
+}
+
+model Traceability {
+  id          String    @id @default(cuid())
+  productId   String
+  product     Product   @relation(fields: [productId], references: [id])
+  step        String
+  description String
+  location    String
+  date        DateTime
+  image       String?
+  verifiedBy  String?
+  createdAt   DateTime  @default(now())
+}
+
+model Review {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  productId   String?
+  product     Product?  @relation(fields: [productId], references: [id])
+  farmerId    String?
+  farmer      Farmer?   @relation(fields: [farmerId], references: [id])
+  rating      Int
+  comment     String
+  createdAt   DateTime  @default(now())
+}
+
+model Notification {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  title       String
+  message     String
+  type        String
+  read        Boolean   @default(false)
+  link        String?
+  createdAt   DateTime  @default(now())
+}

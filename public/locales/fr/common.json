@@ -1,0 +1,15 @@
+{
+  "welcome": "Bienvenue",
+  "login": "Se connecter",
+  "register": "S'inscrire",
+  "products": "Produits",
+  "farmers": "Agriculteurs",
+  "about": "À propos",
+  "contact": "Contact",
+  "dashboard": "Tableau de bord",
+  "profile": "Profil",
+  "logout": "Déconnexion",
+  "search": "Rechercher...",
+  "add_to_cart": "Ajouter au panier",
+  "buy_now": "Acheter maintenant"
+}

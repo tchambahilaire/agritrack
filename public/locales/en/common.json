@@ -1,0 +1,15 @@
+{
+  "welcome": "Welcome",
+  "login": "Login",
+  "register": "Register",
+  "products": "Products",
+  "farmers": "Farmers",
+  "about": "About",
+  "contact": "Contact",
+  "dashboard": "Dashboard",
+  "profile": "Profile",
+  "logout": "Logout",
+  "search": "Search...",
+  "add_to_cart": "Add to cart",
+  "buy_now": "Buy now"
+}
