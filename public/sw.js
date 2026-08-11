@@ -1,35 +1,49 @@
+const CACHE_NAME = 'agritrack-v1'
+
+// Fichiers à mettre en cache
+const urlsToCache = [
+  '/',
+  '/products',
+  '/dashboard',
+  '/about',
+  '/faq',
+  '/contact',
+  '/terms',
+  '/manifest.json',
+]
+
+// Installation du Service Worker
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open('agritrack-cache').then((cache) => {
-      return cache.addAll([
-        '/',
-        '/manifest.json',
-        '/icons/icon-192.png',
-        '/icons/icon-512.png',
-      ])
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(urlsToCache))
+  )
+})
+
+// Activation
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((cacheNames) => {
+      return Promise.all(
+        cacheNames.map((cacheName) => {
+          if (cacheName !== CACHE_NAME) {
+            return caches.delete(cacheName)
+          }
+        })
+      )
     })
   )
 })
 
+// Interception des requêtes
 self.addEventListener('fetch', (event) => {
   event.respondWith(
-    caches.match(event.request).then((response) => {
-      return response || fetch(event.request)
-    })
-  )
-})
-
-self.addEventListener('push', (event) => {
-  const data = event.data.json()
-  const options = {
-    body: data.body,
-    icon: '/icons/icon-192.png',
-    badge: '/icons/icon-192.png',
-    data: {
-      url: data.url
-    }
-  }
-  event.waitUntil(
-    self.registration.showNotification(data.title, options)
+    caches.match(event.request)
+      .then((response) => {
+        if (response) {
+          return response
+        }
+        return fetch(event.request)
+      })
   )
 })

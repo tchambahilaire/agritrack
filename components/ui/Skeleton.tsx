@@ -1,4 +1,4 @@
-'use client'
+"use client"
 
 import { cn } from "@/lib/utils"
 
@@ -21,7 +21,7 @@ export function ProductCardSkeleton() {
     <div className="bg-white dark:bg-gray-800 rounded-2xl p-4 border border-gray-100 dark:border-gray-700">
       <div className="flex items-start gap-4">
         <Skeleton className="w-16 h-16 rounded-xl" />
-        <div className="flex-1 space-y-2">
+        <div className="flex-1 space-y-3">
           <Skeleton className="h-4 w-32" />
           <Skeleton className="h-3 w-24" />
           <Skeleton className="h-4 w-20" />

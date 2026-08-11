@@ -93,3 +93,33 @@ export default function RootLayout({
     </html>
   )
 }
+// Ajouter dans le Toaster
+<Toaster
+  position="top-right"
+  toastOptions={{
+    duration: 4000,
+    style: {
+      background: '#1a1a1a',
+      color: '#fff',
+      borderRadius: '16px',
+      padding: '16px',
+    },
+    success: {
+      style: {
+        background: '#059669',
+      },
+      icon: '✅',
+    },
+    error: {
+      style: {
+        background: '#DC2626',
+      },
+      icon: '❌',
+    },
+    loading: {
+      style: {
+        background: '#2563EB',
+      },
+    },
+  }}
+/>
