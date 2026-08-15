@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth"
 import { authOptions } from "@/lib/auth"
 import { prisma } from "@/lib/db"
 
+// GET - Récupérer les notifications
 export async function GET() {
   const session = await getServerSession(authOptions)
   if (!session) {
@@ -18,6 +19,7 @@ export async function GET() {
   return NextResponse.json(notifications)
 }
 
+// POST - Créer une notification
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions)
   if (!session) {
@@ -37,4 +39,21 @@ export async function POST(req: Request) {
   })
 
   return NextResponse.json(notification)
+}
+
+// PUT - Marquer comme lu
+export async function PUT(req: Request) {
+  const session = await getServerSession(authOptions)
+  if (!session) {
+    return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
+  }
+
+  const { id } = await req.json()
+
+  await prisma.notification.update({
+    where: { id },
+    data: { read: true },
+  })
+
+  return NextResponse.json({ success: true })
 }

@@ -1731,3 +1731,12 @@
   backdrop-filter: blur(10px);
   border: 2px solid rgba(167, 139, 250, 0.2);
 }
+
+/* Bouton gris */
+.btn-giant-gray {
+  background: linear-gradient(135deg, #6B7280 0%, #4B5563 100%);
+  color: white;
+}
+.btn-giant-gray:hover {
+  background: linear-gradient(135deg, #4B5563 0%, #374151 100%);
+}
