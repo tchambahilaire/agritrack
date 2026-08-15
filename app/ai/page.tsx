@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react"
 import { useSession } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { ArrowLeft, Send, Bot, User, Sparkles, RefreshCw, Mic } from "lucide-react"
+import { ArrowLeft, Send, Bot, User, RefreshCw } from "lucide-react"
 
 interface Message {
   id: string
@@ -59,7 +59,6 @@ export default function AIPage() {
 
     try {
       const history = messages
-        .filter(m => m.role !== 'system')
         .slice(-10)
         .map(m => ({
           role: m.role,
@@ -130,11 +129,7 @@ export default function AIPage() {
             <div key={msg.id} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               <div className={`max-w-[85%] p-3 rounded-2xl ${msg.role === 'user' ? 'bg-purple-600 text-white' : 'bg-white border border-gray-200 text-gray-900 shadow-sm'}`}>
                 <div className="flex items-center gap-2 mb-1">
-                  {msg.role === 'assistant' ? (
-                    <Bot className="h-4 w-4 text-purple-600" />
-                  ) : (
-                    <User className="h-4 w-4 text-white" />
-                  )}
+                  {msg.role === 'assistant' ? <Bot className="h-4 w-4 text-purple-600" /> : <User className="h-4 w-4 text-white" />}
                   <span className="text-xs opacity-70">{msg.timestamp}</span>
                 </div>
                 <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
