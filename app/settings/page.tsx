@@ -2,56 +2,27 @@
 
 import { useSession } from "next-auth/react"
 import { useRouter } from "next/navigation"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, Globe, Moon, Sun, Bell, Lock, User, MessageCircle, Bot, Truck } from "lucide-react"
-import { useState } from "react"
-
-// Version simplifiée du sélecteur de langue
-function SimpleLanguageSelector() {
-  const [lang, setLang] = useState('fr')
-
-  const changeLanguage = (lng: string) => {
-    setLang(lng)
-    localStorage.setItem('language', lng)
-    window.location.reload()
-  }
-
-  return (
-    <div className="relative">
-      <button
-        onClick={() => document.getElementById('langDropdown')?.classList.toggle('hidden')}
-        className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 transition-colors text-sm font-medium"
-      >
-        <Globe className="h-4 w-4" />
-        <span>{lang === 'fr' ? '🇫🇷 Français' : '🇬🇧 English'}</span>
-      </button>
-      <div id="langDropdown" className="absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden z-50 hidden">
-        <button
-          onClick={() => changeLanguage('fr')}
-          className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors text-sm flex items-center gap-2"
-        >
-          🇫🇷 Français
-        </button>
-        <button
-          onClick={() => changeLanguage('en')}
-          className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors text-sm flex items-center gap-2"
-        >
-          🇬🇧 English
-        </button>
-      </div>
-    </div>
-  )
-}
+import LanguageSelector from "@/components/LanguageSelector"
 
 export default function SettingsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const [darkMode, setDarkMode] = useState(false)
 
-  if (status === "unauthenticated") {
-    router.push("/login")
-    return null
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.push("/login")
+    }
+  }, [status, router])
+
+  if (status === "loading") {
+    return <div className="flex items-center justify-center h-96">Chargement...</div>
   }
+
+  if (!session) return null
 
   return (
     <div className="page-dashboard">
@@ -80,7 +51,7 @@ export default function SettingsPage() {
                   <p className="text-xs text-gray-400">Changer la langue de l'application</p>
                 </div>
               </div>
-              <SimpleLanguageSelector />
+              <LanguageSelector />
             </div>
           </div>
 
@@ -108,7 +79,7 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          {/* Lien vers chat */}
+          {/* Liens vers autres fonctionnalités */}
           <div className="bg-white rounded-2xl p-4 border border-gray-100 hover:border-gray-200 transition-all">
             <Link href="/chat" className="flex items-center justify-between">
               <div className="flex items-center gap-3">

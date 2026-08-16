@@ -3,10 +3,12 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
+import { useTranslation } from "@/hooks/useTranslation"
 import toast from "react-hot-toast"
 import { UserPlus, Mail, Lock, User, Phone, MapPin } from "lucide-react"
 
 export default function RegisterPage() {
+  const { t } = useTranslation()
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
@@ -46,15 +48,15 @@ export default function RegisterPage() {
       const data = await res.json()
 
       if (!res.ok) {
-        toast.error(data.error || "Erreur lors de l'inscription")
+        toast.error(data.error || t('error.500'))
         setLoading(false)
         return
       }
 
-      toast.success("Compte créé avec succès!")
+      toast.success(t('success'))
       router.push("/login")
     } catch (error) {
-      toast.error("Erreur lors de l'inscription")
+      toast.error(t('error.500'))
     } finally {
       setLoading(false)
     }
@@ -63,60 +65,60 @@ export default function RegisterPage() {
   return (
     <div className="page-register">
       <div className="auth-container">
-        <Link href="/" className="btn-giant-back btn-giant-pink mb-4">← Retour</Link>
+        <Link href="/" className="btn-giant-back btn-giant-pink mb-4">← {t('nav.back')}</Link>
 
         <div className="auth-logo">
           <span className="icon">🌿</span>
           <h1>Agri<span>Track</span></h1>
-          <p>Créez votre compte gratuitement</p>
+          <p>{t('auth.register.title')}</p>
         </div>
 
         <form onSubmit={handleSubmit}>
           <div className="form-group-app">
-            <label>Nom complet</label>
+            <label>{t('auth.register.name')}</label>
             <div className="relative">
               <User className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
               <input type="text" className="pl-12" placeholder="Jean Dupont" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
             </div>
           </div>
           <div className="form-group-app">
-            <label>Email</label>
+            <label>{t('auth.register.email')}</label>
             <div className="relative">
               <Mail className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
               <input type="email" className="pl-12" placeholder="exemple@email.com" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} required />
             </div>
           </div>
           <div className="form-group-app">
-            <label>Mot de passe</label>
+            <label>{t('auth.register.password')}</label>
             <div className="relative">
               <Lock className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
               <input type="password" className="pl-12" placeholder="••••••••" value={formData.password} onChange={(e) => setFormData({ ...formData, password: e.target.value })} required />
             </div>
           </div>
           <div className="form-group-app">
-            <label>Confirmer</label>
+            <label>{t('auth.register.confirm')}</label>
             <div className="relative">
               <Lock className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
               <input type="password" className="pl-12" placeholder="••••••••" value={formData.confirmPassword} onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })} required />
             </div>
           </div>
           <div className="form-group-app">
-            <label>Téléphone</label>
+            <label>{t('auth.register.phone')}</label>
             <div className="relative">
               <Phone className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
               <input type="tel" className="pl-12" placeholder="+237 6XX XXX XXX" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} />
             </div>
           </div>
           <div className="form-group-app">
-            <label>Je suis</label>
+            <label>{t('auth.register.role')}</label>
             <div className="radio-group-app">
-              <label><input type="radio" name="role" value="CONSUMER" checked={formData.role === "CONSUMER"} onChange={(e) => setFormData({ ...formData, role: e.target.value })} /> Consommateur</label>
-              <label><input type="radio" name="role" value="FARMER" checked={formData.role === "FARMER"} onChange={(e) => setFormData({ ...formData, role: e.target.value })} /> Agriculteur</label>
-              <label><input type="radio" name="role" value="BUYER" checked={formData.role === "BUYER"} onChange={(e) => setFormData({ ...formData, role: e.target.value })} /> Acheteur</label>
+              <label><input type="radio" name="role" value="CONSUMER" checked={formData.role === "CONSUMER"} onChange={(e) => setFormData({ ...formData, role: e.target.value })} /> {t('role.consumer')}</label>
+              <label><input type="radio" name="role" value="FARMER" checked={formData.role === "FARMER"} onChange={(e) => setFormData({ ...formData, role: e.target.value })} /> {t('role.farmer')}</label>
+              <label><input type="radio" name="role" value="BUYER" checked={formData.role === "BUYER"} onChange={(e) => setFormData({ ...formData, role: e.target.value })} /> {t('role.buyer')}</label>
             </div>
           </div>
           <div className="form-group-app">
-            <label>Localisation</label>
+            <label>{t('auth.register.location')}</label>
             <div className="relative">
               <MapPin className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
               <input type="text" className="pl-12" placeholder="Douala, Yaoundé, etc." value={formData.location} onChange={(e) => setFormData({ ...formData, location: e.target.value })} />
@@ -124,12 +126,12 @@ export default function RegisterPage() {
           </div>
           <button type="submit" className="btn-giant btn-giant-pink" disabled={loading}>
             <UserPlus className="h-6 w-6" />
-            {loading ? "Inscription..." : "S'inscrire"}
+            {loading ? t('loading') : t('auth.register.button')}
           </button>
         </form>
 
         <div className="auth-link-app">
-          Déjà un compte ? <Link href="/login">Connectez-vous</Link>
+          {t('auth.register.login')} <Link href="/login">{t('nav.login')}</Link>
         </div>
       </div>
     </div>

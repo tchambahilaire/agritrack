@@ -4,10 +4,12 @@ import { useState } from "react"
 import { signIn } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
+import { useTranslation } from "@/hooks/useTranslation"
 import toast from "react-hot-toast"
 import { Mail, Lock, LogIn } from "lucide-react"
 
 export default function LoginPage() {
+  const { t } = useTranslation()
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({ email: "", password: "" })
@@ -22,14 +24,14 @@ export default function LoginPage() {
         redirect: false,
       })
       if (result?.error) {
-        toast.error(result.error)
+        toast.error(t('error.invalid_credentials'))
       } else {
-        toast.success("Connexion réussie!")
+        toast.success(t('success'))
         router.push("/dashboard")
         router.refresh()
       }
     } catch (error) {
-      toast.error("Erreur lors de la connexion")
+      toast.error(t('error.500'))
     } finally {
       setLoading(false)
     }
@@ -38,24 +40,24 @@ export default function LoginPage() {
   return (
     <div className="page-login">
       <div className="auth-container">
-        <Link href="/" className="btn-giant-back btn-giant-blue mb-4">← Retour</Link>
+        <Link href="/" className="btn-giant-back btn-giant-blue mb-4">← {t('nav.back')}</Link>
 
         <div className="auth-logo">
           <span className="icon">🌿</span>
           <h1>Agri<span>Track</span></h1>
-          <p>Connectez-vous à votre compte</p>
+          <p>{t('auth.login.title')}</p>
         </div>
 
         <form onSubmit={handleSubmit}>
           <div className="form-group-app">
-            <label>Email</label>
+            <label>{t('auth.login.email')}</label>
             <div className="relative">
               <Mail className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
               <input type="email" className="pl-12" placeholder="exemple@email.com" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} required />
             </div>
           </div>
           <div className="form-group-app">
-            <label>Mot de passe</label>
+            <label>{t('auth.login.password')}</label>
             <div className="relative">
               <Lock className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
               <input type="password" className="pl-12" placeholder="••••••••" value={formData.password} onChange={(e) => setFormData({ ...formData, password: e.target.value })} required />
@@ -63,12 +65,12 @@ export default function LoginPage() {
           </div>
           <button type="submit" className="btn-giant btn-giant-blue" disabled={loading}>
             <LogIn className="h-6 w-6" />
-            {loading ? "Connexion..." : "Se connecter"}
+            {loading ? t('loading') : t('auth.login.button')}
           </button>
         </form>
 
         <div className="auth-link-app">
-          Pas encore de compte ? <Link href="/register">Inscrivez-vous</Link>
+          {t('auth.login.register')} <Link href="/register">{t('nav.register')}</Link>
         </div>
       </div>
     </div>

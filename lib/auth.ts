@@ -28,7 +28,7 @@ export const authOptions: NextAuthOptions = {
   },
   pages: {
     signIn: "/login",
-    signUp: "/register",
+    newUser: "/register",
   },
   providers: [
     GoogleProvider({
@@ -46,7 +46,10 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Mot de passe", type: "password" }
       },
       async authorize(credentials) {
+        console.log("🔐 Tentative de connexion avec:", credentials?.email)
+        
         if (!credentials?.email || !credentials?.password) {
+          console.log("❌ Email ou mot de passe manquant")
           throw new Error("Email et mot de passe requis")
         }
 
@@ -54,18 +57,32 @@ export const authOptions: NextAuthOptions = {
           where: { email: credentials.email }
         })
 
-        if (!user || !user.password) {
+        if (!user) {
+          console.log("❌ Utilisateur non trouvé:", credentials.email)
           throw new Error("Email ou mot de passe incorrect")
         }
+
+        if (!user.password) {
+          console.log("❌ Pas de mot de passe pour:", credentials.email)
+          throw new Error("Email ou mot de passe incorrect")
+        }
+
+        console.log("✅ Utilisateur trouvé:", user.email)
+        console.log("🔐 Hash stocké:", user.password.substring(0, 20) + "...")
 
         const isPasswordValid = await bcrypt.compare(
           credentials.password,
           user.password
         )
 
+        console.log("🔐 Mot de passe valide?", isPasswordValid)
+
         if (!isPasswordValid) {
+          console.log("❌ Mot de passe invalide")
           throw new Error("Email ou mot de passe incorrect")
         }
+
+        console.log("✅ Connexion réussie pour:", user.email)
 
         return {
           id: user.id,
