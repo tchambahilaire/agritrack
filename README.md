@@ -50,7 +50,7 @@ AgriTrack est une **plateforme de traçabilité agricole** qui connecte directem
 
 🌱 Plantation → 🌿 Croissance → 🌾 Récolte → 📦 Transport → 🏠 Livraison
 ↓ ↓ ↓ ↓ ↓
-📍 GPS 📅 Date 📸 Photo 🚚 Suivi ⭐ Notation
+📍 GPS  Date  Photo  Suivi Notation
 text
 
 
